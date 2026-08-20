@@ -1,51 +1,52 @@
+public class Main {
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student();
+
+        Student s2 = new Student("Akilan", 20, "AI and Data Science");
+
+        Student s3 = new Student(s2);
+
+        System.out.println("Student 1 details:");
+        s1.showDetails();
+
+        System.out.println("Student 2 details:");
+        s2.showDetails();
+
+        System.out.println("Student 3 details (copied from Student 2):");
+        s3.showDetails();
+    }
+}
+
 class Student {
 
     String name;
     int age;
-    String department;
+    String course;
 
     Student() {
-        name = "Unknown";
+        name = "Not given";
         age = 0;
-        department = "Not Assigned";
+        course = "Not assigned";
     }
 
-    Student(String name, int age, String department) {
-        this.name = name;
-        this.age = age;
-        this.department = department;
+    Student(String n, int a, String c) {
+        name = n;
+        age = a;
+        course = c;
     }
 
     Student(Student s) {
-        this.name = s.name;
-        this.age = s.age;
-        this.department = s.department;
+        name = s.name;
+        age = s.age;
+        course = s.course;
     }
 
-    void display() {
-        System.out.println("Name       : " + name);
-        System.out.println("Age        : " + age);
-        System.out.println("Department : " + department);
+    void showDetails() {
+        System.out.println("Name   : " + name);
+        System.out.println("Age    : " + age);
+        System.out.println("Course : " + course);
         System.out.println();
-    }
-}
-
-public class Main {
-    public static void main(String[] args) {
-
-        Student student1 = new Student();
-
-        Student student2 = new Student("Akilan", 20, "Artificial Intelligence and Data Science");
-
-        Student student3 = new Student(student2);
-
-        System.out.println("Student 1:");
-        student1.display();
-
-        System.out.println("Student 2:");
-        student2.display();
-
-        System.out.println("Student 3:");
-        student3.display();
     }
 }
